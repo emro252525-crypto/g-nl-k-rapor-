@@ -76,8 +76,7 @@ msg["From"] = gonderen
 msg["To"] = alici
 msg.attach(MIMEText(html, "html"))
 
-with smtplib.SMTP_SSL("https://gmail.com", 465) as server:
-
+with smtplib.SMTP_SSL("smtp." + "gmail.com", 465) as server:
 
   server.login(gonderen, sifre)
   server.sendmail(gonderen, alici, msg.as_string())
