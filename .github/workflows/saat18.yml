@@ -1,0 +1,20 @@
+name: Saat 18 Günlük Rapor
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+jobs:
+  rapor-gonder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Raporu Mail At
+        env:
+          GMAIL_ADRES: ${{ secrets.GMAIL_ADRES }}
+          GMAIL_SIFRE: ${{ secrets.GMAIL_SIFRE }}
+          ALICI_MAIL: ${{ secrets.ALICI_MAIL }}
+        run: python raporcu.py
